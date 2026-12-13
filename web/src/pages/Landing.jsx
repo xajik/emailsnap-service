@@ -1,6 +1,23 @@
 import { Link } from "react-router-dom";
 import "./landing.css";
 
+const inboxExamples = [
+  {
+    title: "Clinic intake",
+    situation: "A clinic gets referrals from several practices, each with its own naming habits.",
+    incoming: "scan_0198.pdf",
+    renamed: "referral_PT-1042.pdf",
+    summary: "Referral ID PT-1042 · Physical therapy · Dated 12 March",
+  },
+  {
+    title: "Sales leads for a CRM",
+    situation: "Lead forms from events and partners land in one inbox. Copy the key details from the reply into your CRM.",
+    incoming: "attachment_1.pdf",
+    renamed: "Northline_demo-request.pdf",
+    summary: "Company: Northline · Request: product demo · Follow-up: next week",
+  },
+];
+
 function InvoiceExample() {
   return (
     <figure className="lp-example">
@@ -68,6 +85,24 @@ export default function Landing({ user }) {
           Verify your sending address once and customize your filename pattern in the dashboard.
           Supported formats are PDF, PNG, JPEG, WebP and TIFF.
         </p>
+      </section>
+
+      <section className="lp-wrap lp-use-cases">
+        <h2>Examples from busy inboxes</h2>
+        <div className="lp-use-case-grid">
+          {inboxExamples.map(({ title, situation, incoming, renamed, summary }) => (
+            <article className="lp-use-case" key={title}>
+              <h3>{title}</h3>
+              <p>{situation}</p>
+              <div className="lp-file-change">
+                <code>{incoming}</code>
+                <span role="img" aria-label="renamed to">→</span>
+                <code>{renamed}</code>
+              </div>
+              <p><strong>Optional summary:</strong> {summary}</p>
+            </article>
+          ))}
+        </div>
       </section>
     </div>
   );
