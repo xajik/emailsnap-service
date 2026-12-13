@@ -134,7 +134,7 @@ function Usage({ me }) {
   return (
     <section className="card">
       <h2>Send a document</h2>
-      <p>Email a PDF, PNG, JPEG, WebP or TIFF file (up to 5 files, 12 MB in total) from a verified address to:</p>
+      <p>Email a PDF, PNG, JPEG, WebP or TIFF file (up to 5 files, each at most 5 MB, PDFs at most 10 pages) from a verified address to:</p>
       <p className="address"><a href={`mailto:${me.inbox_address}`}>{me.inbox_address}</a></p>
       <div className="meter" aria-label="Free plan usage">
         <div className="meter-bar"><span style={{ width: `${Math.min(100, (me.usage.used / me.usage.limit) * 100)}%` }} /></div>

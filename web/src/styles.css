@@ -28,5 +28,5 @@ code { background:#eef2f6; padding:1px 6px; border-radius:4px; word-break:break-
 .prose h2 { margin-top:24px; }
 
 main.wide { max-width:none; padding:0; }
-.logo { display:inline-grid; place-items:center; width:26px; height:26px; margin-right:6px; border-radius:8px; background:linear-gradient(135deg,#5b8cff,#9b6bff); color:#fff; font-size:14px; }
+.logo { width:28px; height:28px; margin-right:8px; vertical-align:middle; border-radius:7px; }
 .meter { margin:8px 0 12px; } .meter-bar { height:8px; background:#e8edf3; border-radius:99px; overflow:hidden; margin-bottom:4px; } .meter-bar span { display:block; height:100%; background:linear-gradient(90deg,#3d73ff,#7c5cff); }

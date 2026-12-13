@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-label="EmailSnap">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3d73ff"/><stop offset="1" stop-color="#8a5cff"/></linearGradient>
+    <linearGradient id="star" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe58a"/><stop offset="1" stop-color="#ff9f43"/></linearGradient>
+    <filter id="sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="#1b1f6b" flood-opacity=".35"/></filter>
+  </defs>
+  <rect width="1024" height="1024" rx="232" fill="url(#bg)"/>
+  <g filter="url(#sh)">
+    <path d="M296 172h318l140 140v536a44 44 0 0 1-44 44H296a44 44 0 0 1-44-44V216a44 44 0 0 1 44-44z" fill="#fff"/>
+    <path d="M614 172v108a32 32 0 0 0 32 32h108z" fill="#c9d4ff"/>
+  </g>
+  <rect x="332" y="420" width="300" height="38" rx="19" fill="#b8c5ff"/>
+  <rect x="332" y="500" width="230" height="38" rx="19" fill="#d6defe"/>
+  <rect x="332" y="580" width="160" height="38" rx="19" fill="#d6defe"/>
+  <g filter="url(#sh)">
+    <path d="M690 510C712 612 768 676 880 700C768 724 712 788 690 890C668 788 612 724 500 700C612 676 668 612 690 510z" fill="url(#star)" stroke="#fff" stroke-width="20" stroke-linejoin="round"/>
+  </g>
+  <path d="M846 214c5 36 18 49 54 54-36 5-49 18-54 54-5-36-18-49-54-54 36-5 49-18 54-54z" fill="#fff" opacity=".95"/>
+</svg>

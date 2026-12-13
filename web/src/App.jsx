@@ -23,7 +23,13 @@ export default function App() {
     <>
       <header className={isHome ? "home-bar" : "bar"}>
         <div className={isHome ? "lp-wrap bar-inner home-bar-inner" : "bar-inner"}>
-          <Link to="/" className="brand"><span className="logo" aria-hidden="true">✉</span> EmailSnap</Link>
+          <Link to="/" className="brand"><img className="logo" src="/icon.svg" alt="" width="28" height="28" /> EmailSnap</Link>
+          {isHome && (
+            <div className="home-links">
+              <a href="#how">How it works</a>
+              <a href="#usecases">Use cases</a>
+            </div>
+          )}
           <nav aria-label="Account">
             {user ? (
               <>
@@ -31,7 +37,10 @@ export default function App() {
                 <button className="link" onClick={() => signOut(auth)}>Sign out</button>
               </>
             ) : (
-              <Link to="/login">Log in</Link>
+              <>
+                <Link to="/login">Log in</Link>
+                {isHome && <Link className="nav-cta" to="/login">Start free</Link>}
+              </>
             )}
           </nav>
         </div>

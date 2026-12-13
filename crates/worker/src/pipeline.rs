@@ -175,7 +175,11 @@ async fn process(message: &ForwardableEmailMessage, env: &Env) -> Result<()> {
                 bytes: bytes.to_vec(),
                 text: String::new(),
             }),
-            Err(r) => skipped.push(Skipped::Rejected(seen, r.user_message())),
+            Err(r) => {
+                // Fixed reason tag only (never file content), so rejections can be diagnosed.
+                util::log_meta("attachment_rejected", &format!("{r:?}"));
+                skipped.push(Skipped::Rejected(seen, r.user_message()));
+            }
         }
     }
 

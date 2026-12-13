@@ -50,10 +50,10 @@ pub struct Limits {
 impl Default for Limits {
     fn default() -> Self {
         Limits {
-            max_file_bytes: 10 * 1024 * 1024,
+            max_file_bytes: 5 * 1024 * 1024,
             max_pixels: 50_000_000,
             max_side: 12_000,
-            max_pdf_pages: 50,
+            max_pdf_pages: 10,
             max_pdf_objects: 200_000,
         }
     }
@@ -70,6 +70,7 @@ pub enum Reject {
     PdfCorrupt,
     PdfEncrypted,
     PdfTooComplex,
+    PdfTooManyPages,
     /// PDF contains active content (scripts, launch actions, embedded files, ...).
     PdfActiveContent(&'static str),
 }
@@ -79,7 +80,7 @@ impl Reject {
     pub fn user_message(&self) -> &'static str {
         match self {
             Reject::Empty => "the file is empty",
-            Reject::TooLarge => "the file is too large",
+            Reject::TooLarge => "the file is larger than the 5 MB limit",
             Reject::UnsupportedType => {
                 "this file type is not supported (use PDF, PNG, JPEG, WebP or TIFF)"
             }
@@ -89,6 +90,7 @@ impl Reject {
             Reject::PdfCorrupt => "the PDF could not be read",
             Reject::PdfEncrypted => "password-protected PDFs are not supported",
             Reject::PdfTooComplex => "the PDF is too complex",
+            Reject::PdfTooManyPages => "the PDF has more than 10 pages",
             Reject::PdfActiveContent(_) => {
                 "the PDF contains active content (scripts or embedded files) and was not processed"
             }
@@ -162,12 +164,14 @@ fn check_image(bytes: &[u8], limits: &Limits) -> Result<(), Reject> {
 }
 
 /// PDF name keys / values that indicate active or hidden content.
+///
+/// `/OpenAction` and `/AA` are deliberately not listed: Word, LaTeX and many scanners emit a plain
+/// `/OpenAction [page /Fit]` destination. Any *dangerous* action they hold (JavaScript, Launch,
+/// SubmitForm, ImportData, GoToR...) is still caught by the names below.
 const DENY: &[(&str, &str)] = &[
     ("JavaScript", "javascript"),
     ("JS", "javascript"),
     ("Launch", "launch"),
-    ("OpenAction", "open-action"),
-    ("AA", "additional-actions"),
     ("EmbeddedFile", "embedded-file"),
     ("EmbeddedFiles", "embedded-file"),
     ("RichMedia", "rich-media"),
@@ -258,7 +262,10 @@ fn check_pdf(bytes: &[u8], limits: &Limits) -> Result<(), Reject> {
     if doc.is_encrypted() || doc.trailer.has(b"Encrypt") {
         return Err(Reject::PdfEncrypted);
     }
-    if doc.objects.len() > limits.max_pdf_objects || doc.get_pages().len() > limits.max_pdf_pages {
+    if doc.get_pages().len() > limits.max_pdf_pages {
+        return Err(Reject::PdfTooManyPages);
+    }
+    if doc.objects.len() > limits.max_pdf_objects {
         return Err(Reject::PdfTooComplex);
     }
     if doc.get_pages().is_empty() {
@@ -361,6 +368,31 @@ mod tests {
         img.write_to(&mut Cursor::new(&mut out), image::ImageFormat::Png)
             .unwrap();
         out
+    }
+
+    #[test]
+    fn default_limits_are_5mb_and_10_pages() {
+        let l = Limits::default();
+        assert_eq!(l.max_file_bytes, 5 * 1024 * 1024);
+        assert_eq!(l.max_pdf_pages, 10);
+        let pdf = make_pdf(None, "hi");
+        let none = Limits {
+            max_pdf_pages: 0,
+            ..Limits::default()
+        };
+        assert_eq!(check(&pdf, None, &none), Err(Reject::PdfTooManyPages));
+        let over = vec![b'%'; 5 * 1024 * 1024 + 1];
+        assert_eq!(
+            check(&over, Some("application/pdf"), &l),
+            Err(Reject::TooLarge)
+        );
+    }
+
+    #[test]
+    fn benign_open_action_is_allowed_but_scripted_one_is_not() {
+        let dest = Object::Array(vec![Object::Integer(0), Object::Name(b"Fit".to_vec())]);
+        let ok = make_pdf(Some(("OpenAction", dest)), "hello");
+        assert_eq!(check(&ok, None, &Limits::default()), Ok(Kind::Pdf));
     }
 
     #[test]

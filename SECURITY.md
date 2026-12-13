@@ -23,7 +23,7 @@
 
 ## Hostile content
 - **Attachments:** allowlist PDF/PNG/JPEG/WebP/TIFF by magic bytes (never by name or declared type),
-  size, pixel and page limits. PDFs are rejected if they carry JavaScript, launch/open actions, embedded
+  size (5 MB per file), page (10 per PDF) and pixel limits. PDFs are rejected if they carry JavaScript, launch/open actions, embedded
   files, rich media, XFA, forms submission, encryption, or obfuscated names of these (both a raw scan and
   a structural scan that sees inside object streams). Files are never executed or unpacked.
 - **Prompt injection:** heuristics on body and extracted text (including hidden Unicode), then a model
