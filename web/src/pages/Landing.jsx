@@ -1,196 +1,210 @@
 import { Link } from "react-router-dom";
+import "./landing.css";
 
-const CTA = ({ user, children }) => (
-  <Link className="btn btn-lg" to={user ? "/app" : "/login"}>
-    {user ? "Open dashboard" : children}
-  </Link>
-);
+const steps = [
+  {
+    title: "Choose a naming pattern",
+    description: "Verify your email address, then choose which fields should appear in the filename, such as vendor, invoice number and date.",
+  },
+  {
+    title: "Forward a PDF or photo",
+    description: "Send the attachment to review@emailsnap.app from your verified address, using the email app you already have.",
+  },
+  {
+    title: "Get a file ready to save",
+    description: "EmailSnap reads the document and replies with the renamed attachment and, if you turn it on, a short summary.",
+  },
+];
+
+const useCases = [
+  {
+    title: "Finance & bookkeeping",
+    description: "Give invoices and receipts consistent names before saving them to client folders.",
+    example: "vendor_invoice-number_date",
+  },
+  {
+    title: "Operations & admin",
+    description: "Make purchase orders and delivery notes easier to find by supplier, reference and date.",
+    example: "supplier_reference_date",
+  },
+  {
+    title: "Client services",
+    description: "Organize incoming forms and agreements by client, document type and date.",
+    example: "client_document-type_date",
+  },
+];
+
+function StartLink({ user, children }) {
+  return (
+    <Link className="lp-button" to={user ? "/app" : "/login"}>
+      {user ? "Open dashboard" : children} <span aria-hidden="true">↗</span>
+    </Link>
+  );
+}
+
+function InvoiceExample() {
+  return (
+    <figure className="lp-example">
+      <figcaption>
+        <span><span className="lp-example-dot" aria-hidden="true" /> The inbox workflow</span>
+        <span className="lp-example-label">Invoice example</span>
+      </figcaption>
+
+      <div className="lp-message">
+        <div className="lp-message-heading">
+          <span className="lp-message-icon" aria-hidden="true">↑</span>
+          <div>
+            <strong>Forward an attachment</strong>
+            <div>To review@emailsnap.app</div>
+          </div>
+        </div>
+        <div className="lp-attachment">
+          <span aria-hidden="true">PDF</span>
+          <strong>scan_0043.pdf</strong>
+        </div>
+      </div>
+
+      <div className="lp-example-connector">
+        <span><span aria-hidden="true">↓</span> Read and renamed by EmailSnap</span>
+      </div>
+
+      <div className="lp-message lp-message-reply">
+        <div className="lp-message-heading">
+          <span className="lp-message-icon" aria-hidden="true">↳</span>
+          <div>
+            <strong>Reply from EmailSnap</strong>
+            <div>Renamed attachment and summary</div>
+          </div>
+        </div>
+        <div className="lp-attachment">
+          <span aria-hidden="true">PDF</span>
+          <strong>Northline_INV-1042_12-03-2026.pdf</strong>
+        </div>
+        <p>Northline invoice INV-1042 for $480, dated 12 March 2026.</p>
+      </div>
+    </figure>
+  );
+}
 
 export default function Landing({ user }) {
   return (
     <div className="lp">
-      {/* HERO */}
       <section className="lp-hero">
-        <div className="lp-wrap hero-grid">
+        <div className="lp-wrap lp-hero-grid">
           <div>
-            <span className="pill">AI document filing · privacy by design</span>
-            <h1>
-              Your documents, <span className="grad">named and summarized</span> by AI. Straight from your inbox.
-            </h1>
-            <p className="lead">
-              Email a scan or a PDF. EmailSnap reads it with AI, renames it with <b>your own pattern</b> and replies in seconds
-              with the file and a short summary. No app, no folders, no storage.
+            <p className="lp-kicker">Document automation by email</p>
+            <h1>Forward a file.<br /><em>Get it back organized.</em></h1>
+            <p className="lp-lead">
+              Email a PDF or photo to EmailSnap. AI reads the attachment and sends it back with the filename you want
+              and an optional summary, right in your inbox.
             </p>
-            <div className="cta-row">
-              <CTA user={user}>Start free</CTA>
-              <a className="btn btn-ghost btn-lg" href="#how">See how it works</a>
+            <div className="lp-actions">
+              <StartLink user={user}>Start for free</StartLink>
+              <a className="lp-button lp-button-secondary" href="#how">See how it works <span aria-hidden="true">↓</span></a>
             </div>
-            <p className="fine">Free plan: <b>10 emails every month</b>. No credit card.</p>
+            <p className="lp-fine">10 free emails per month · No credit card required</p>
           </div>
-
-          <div className="demo" aria-label="Example of an email being renamed">
-            <div className="mail">
-              <div className="mail-head"><b>To:</b> review@emailsnap.app</div>
-              <div className="file bad"><span className="ico">PDF</span> scan_0043_final(2).pdf</div>
-            </div>
-            <div className="arrow" aria-hidden="true"><span className="spark">✦ AI reads · extracts · renames</span></div>
-            <div className="mail reply">
-              <div className="mail-head"><b>Re:</b> your documents</div>
-              <div className="file good"><span className="ico ok">PDF</span> John_Smith_diabetes_12-03-2025.pdf</div>
-              <p className="sum">Summary: Type 2 diabetes follow-up on 12 March 2025, HbA1c 7.2%.</p>
-              <div className="pattern">pattern: <code>name_surname_medical_condition_dd-mm-yyyy</code></div>
-            </div>
-          </div>
+          <InvoiceExample />
         </div>
       </section>
 
-      {/* PROBLEM */}
-      <section className="lp-sec">
-        <div className="lp-wrap">
-          <span className="eyebrow">The problem</span>
-          <h2>Documents pile up. Nobody has time to file them.</h2>
-          <div className="cols3">
-            <div className="tile"><div className="big">📂</div><h3>Chaos in the folder</h3><p>Scans arrive as <code>IMG_4021.pdf</code> and <code>scan(3).pdf</code>. Finding last year's lab result means opening files one by one.</p></div>
-            <div className="tile"><div className="big">⏱️</div><h3>Manual, repetitive work</h3><p>Clinics, accountants, agencies and families rename and summarize the same kinds of documents by hand, every day.</p></div>
-            <div className="tile"><div className="big">🔓</div><h3>Privacy trade-off</h3><p>Existing tools want you to upload sensitive files into yet another cloud that keeps them forever.</p></div>
-          </div>
-        </div>
-      </section>
+      <div className="lp-wrap">
+        <ul className="lp-highlights">
+          <li><strong>Email in, email out</strong><span>Works in the inbox you already use</span></li>
+          <li><strong>Your naming rules</strong><span>Choose the fields and date format</span></li>
+          <li><strong>In-memory processing</strong><span>EmailSnap keeps no copy of your documents</span></li>
+        </ul>
+      </div>
 
-      {/* SOLUTION */}
-      <section className="lp-sec alt" id="how">
+      <section className="lp-section" id="how">
         <div className="lp-wrap">
-          <span className="eyebrow">The solution</span>
-          <h2>The fastest way to file a document is to email it.</h2>
-          <div className="steps3">
-            <div className="step"><span className="num">1</span><h3>Set your pattern</h3><p>Write any pattern, such as <code>name_surname_medical_condition_dd-mm-yyyy</code>. Free form, in your words.</p></div>
-            <div className="step"><span className="num">2</span><h3>Email the document</h3><p>Forward a PDF or photo from a verified address to <b>review@emailsnap.app</b>. Works from any phone or mail client.</p></div>
-            <div className="step"><span className="num">3</span><h3>Get it back, filed</h3><p>Seconds later you receive the renamed file and, if you tick the box, a plain-language summary.</p></div>
+          <div className="lp-section-heading">
+            <p className="lp-kicker">How it works</p>
+            <h2>From unnamed scan to ready-to-file.</h2>
           </div>
-        </div>
-      </section>
-
-      {/* AI */}
-      <section className="lp-sec dark">
-        <div className="lp-wrap">
-          <span className="eyebrow light">The AI behind it</span>
-          <h2>Built AI-first, on open models, at the edge.</h2>
-          <p className="sub">Every document passes through a pipeline designed so the AI helps you without ever being able to hurt you.</p>
-          <div className="pipe">
-            {[
-              ["Verify", "DMARC-authenticated sender, matched to your account"],
-              ["Inspect", "Allowlisted file types, active-content and bomb checks"],
-              ["Read", "PDF text layer + vision-model OCR for scans and photos"],
-              ["Screen", "Prompt-injection heuristics and an AI classifier"],
-              ["Understand", "LLM extracts the fields your pattern asks for"],
-              ["Reply", "Sanitized filename + summary, sent only to you"],
-            ].map(([t, d], i) => (
-              <div className="node" key={t}><span className="idx">{i + 1}</span><b>{t}</b><span>{d}</span></div>
+          <ol className="lp-grid lp-steps">
+            {steps.map(({ title, description }, index) => (
+              <li key={title}>
+                <span className="lp-step-number" aria-hidden="true">{index + 1}</span>
+                <h3>{title}</h3>
+                <p>{description}</p>
+              </li>
             ))}
-          </div>
-          <div className="cols3 ai">
-            <div className="tile d"><h3>Vision + language models</h3><p>Open-weight vision and LLM models on Cloudflare Workers AI read scans, understand context, and fill your pattern. No data leaves Cloudflare's network.</p></div>
-            <div className="tile d"><h3>Prompt-injection resistant</h3><p>Documents are untrusted data. The model has no tools or network, answers in strict JSON, and its output can never choose a recipient or a header.</p></div>
-            <div className="tile d"><h3>Rust, end to end</h3><p>The engine is written in Rust and compiled to WebAssembly: small, memory-safe and fast at global edge locations.</p></div>
-          </div>
+          </ol>
         </div>
       </section>
 
-      {/* PRIVACY */}
-      <section className="lp-sec">
-        <div className="lp-wrap two">
-          <div>
-            <span className="eyebrow">Privacy by architecture</span>
-            <h2>We can't leak what we never keep.</h2>
-            <p className="sub">Most document tools store your files and promise to protect them. EmailSnap is built so there is nothing to protect.</p>
-            <ul className="ticks">
-              <li><b>In-memory only.</b> Email, attachments, extracted text and summary exist for a single request, then they are gone.</li>
-              <li><b>Metadata only in the database.</b> Your settings and verified addresses. Never content.</li>
-              <li><b>Only you.</b> We process mail from addresses you verified and reply only to them.</li>
-              <li><b>Delete anytime.</b> One click removes your account data.</li>
-            </ul>
-          </div>
-          <div className="vault" aria-hidden="true">
-            <div className="row"><span>Email body</span><i>not stored</i></div>
-            <div className="row"><span>Attachments</span><i>not stored</i></div>
-            <div className="row"><span>OCR text</span><i>not stored</i></div>
-            <div className="row"><span>Summary</span><i>not stored</i></div>
-            <div className="row keep"><span>Your settings</span><i className="keep">stored</i></div>
-          </div>
-        </div>
-      </section>
-
-      {/* USE CASES */}
-      <section className="lp-sec alt">
+      <section className="lp-section lp-use-cases" id="use-cases">
         <div className="lp-wrap">
-          <span className="eyebrow">Who it's for</span>
-          <h2>Anyone who files documents for a living, or for a family.</h2>
-          <div className="cols4">
-            {[
-              ["🏥", "Clinics & patients", "Lab results and referrals named by patient, condition and date."],
-              ["🧾", "Accountants", "Invoices and receipts filed by vendor, amount and period."],
-              ["⚖️", "Legal & HR", "Contracts and forms sorted by party, type and date."],
-              ["🏠", "Families", "School, insurance and tax papers, findable in seconds."],
-            ].map(([i, t, d]) => (
-              <div className="tile" key={t}><div className="big">{i}</div><h3>{t}</h3><p>{d}</p></div>
+          <div className="lp-section-heading">
+            <p className="lp-kicker">Where it fits</p>
+            <h2>Built for work that starts in the inbox.</h2>
+            <p>Invoices, purchase orders and client forms already arrive by email. EmailSnap automates the naming step before those files move into the folders and systems teams already use.</p>
+          </div>
+          <div className="lp-grid lp-cases">
+            {useCases.map(({ title, description, example }) => (
+              <article key={title}>
+                <h3>{title}</h3>
+                <p>{description}</p>
+                <code>{example}</code>
+              </article>
             ))}
           </div>
         </div>
       </section>
 
-      {/* PRICING */}
-      <section className="lp-sec" id="pricing">
+      <section className="lp-section lp-privacy" id="privacy">
+        <div className="lp-wrap lp-split">
+          <div className="lp-section-heading">
+            <p className="lp-kicker">Privacy by design</p>
+            <h2>Documents stay in your workflow.</h2>
+            <p>Processing runs on Cloudflare Workers. EmailSnap discards the attachments, extracted text and summary after sending your reply.</p>
+            <Link className="lp-text-link" to="/privacy">Read the privacy policy <span aria-hidden="true">↗</span></Link>
+          </div>
+          <dl className="lp-privacy-details">
+            <div><dt>Sender verification</dt><dd>EmailSnap processes mail from verified addresses and sends the reply back to the sender.</dd></div>
+            <div><dt>Document handling</dt><dd>Attachments are checked before AI processing. Document content is handled in memory.</dd></div>
+            <div><dt>Account data</dt><dd>Your settings, verified addresses and usage counters support the service.</dd></div>
+          </dl>
+        </div>
+      </section>
+
+      <section className="lp-section" id="pricing">
         <div className="lp-wrap">
-          <span className="eyebrow">Pricing</span>
-          <h2>Start free. Grow when your inbox does.</h2>
-          <div className="plans">
-            <div className="plan featured">
-              <span className="badge">Available now</span>
+          <div className="lp-section-heading lp-roadmap-heading">
+            <p className="lp-kicker">Pricing &amp; roadmap</p>
+            <h2>From personal filing to team workflows.</h2>
+            <p>Free gives individuals a way to try the workflow on real documents. The paid roadmap builds on the same intake channel with higher volume for professionals and shared rules for teams.</p>
+          </div>
+          <div className="lp-grid lp-plans">
+            <article className="lp-plan lp-plan-live">
+              <p className="lp-plan-status">Available now</p>
               <h3>Free</h3>
-              <div className="price">$0<small> / month</small></div>
-              <ul><li><b>10 emails per month</b></li><li>Your own file name pattern</li><li>Optional AI summary</li><li>Verified sender addresses</li><li>Zero data retention</li></ul>
-              <CTA user={user}>Get started free</CTA>
-            </div>
-            <div className="plan soon">
-              <span className="badge muted-badge">Coming soon</span>
+              <p className="lp-plan-price">$0 <span>/ month</span></p>
+              <p>10 emails per month, a custom filename pattern and optional summaries.</p>
+              <StartLink user={user}>Get started</StartLink>
+            </article>
+            <article className="lp-plan">
+              <p className="lp-plan-status">Planned</p>
               <h3>Pro</h3>
-              <div className="price">Higher volume</div>
-              <ul><li>More emails per month</li><li>Priority processing</li><li>Multiple patterns &amp; rules</li><li>Larger attachments</li></ul>
-            </div>
-            <div className="plan soon">
-              <span className="badge muted-badge">Planned</span>
+              <p>Higher volume and multiple naming rules for professionals who process documents every day.</p>
+            </article>
+            <article className="lp-plan">
+              <p className="lp-plan-status">Planned</p>
               <h3>Teams</h3>
-              <div className="price">For practices &amp; firms</div>
-              <ul><li>Shared team inbox</li><li>Custom rules per client</li><li>Audit-friendly by design</li><li>Integrations</li></ul>
-            </div>
+              <p>Shared intake, client-specific rules and integrations for firms with recurring document workflows.</p>
+            </article>
           </div>
         </div>
       </section>
 
-      {/* VISION */}
-      <section className="lp-sec alt">
-        <div className="lp-wrap two">
-          <div>
-            <span className="eyebrow">Why now</span>
-            <h2>Email is still where documents live. AI finally makes it useful.</h2>
-          </div>
-          <div>
-            <ul className="ticks">
-              <li><b>Zero-friction distribution.</b> Email needs no install and no behaviour change. Every user already has the client.</li>
-              <li><b>Edge AI economics.</b> Open models on a global edge network keep cost per document low and latency tiny.</li>
-              <li><b>Trust as a moat.</b> Not storing data removes the biggest objection in healthcare, legal and finance.</li>
-              <li><b>A platform path.</b> Patterns become rules: route to drive, accounting, EHR or case-management systems.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* FINAL CTA */}
       <section className="lp-final">
-        <div className="lp-wrap">
-          <h2>Stop renaming files. Start emailing them.</h2>
-          <p>Create your free account and file your first document in under two minutes.</p>
-          <CTA user={user}>Start free, 10 emails a month</CTA>
+        <div className="lp-wrap lp-split">
+          <div>
+            <h2>Try it with an attachment from your inbox.</h2>
+            <p>Choose a naming pattern, forward a file and see what comes back.</p>
+          </div>
+          <StartLink user={user}>Start for free</StartLink>
         </div>
       </section>
     </div>
