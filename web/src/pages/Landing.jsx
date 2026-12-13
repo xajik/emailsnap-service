@@ -14,7 +14,7 @@ const inboxExamples = [
     situation: "Lead forms from events and partners land in one inbox. Copy the key details from the reply into your CRM.",
     incoming: "attachment_1.pdf",
     renamed: "Northline_demo-request.pdf",
-    summary: "Company: Northline · Request: product demo · Follow-up: next week",
+    summary: "Company: Northline · Action: schedule a product demo by 19 March",
   },
 ];
 
@@ -27,9 +27,9 @@ function InvoiceExample() {
         <strong className="lp-file">scan_0043.pdf</strong>
       </div>
       <div className="lp-example-row lp-example-reply">
-        <div className="lp-example-label">EmailSnap sends back</div>
+        <div className="lp-example-label">You receive</div>
         <strong className="lp-file">Northline_INV-1042.pdf</strong>
-        <p>Optional summary: Northline invoice for $480.</p>
+        <p><strong>Optional AI summary:</strong> Invoice for $480. Action item: pay by 26 March.</p>
       </div>
     </figure>
   );
@@ -43,7 +43,7 @@ export default function Landing({ user }) {
           <h1>Stop renaming files by hand.</h1>
           <p className="lp-lead">
             Forward an email with a readable document. EmailSnap replies with a clearly named file
-            and an optional summary of the key details.
+            and an optional AI summary.
           </p>
           <div className="lp-actions">
             <Link className="lp-button" to={user ? "/app" : "/login"}>
@@ -77,7 +77,7 @@ export default function Landing({ user }) {
             <span aria-hidden="true">3</span>
             <div>
               <h3>Get back an organized file</h3>
-              <p>The reply includes a filename built from details such as the vendor and invoice number. Turn on summaries to see key details like the invoice amount in the email.</p>
+              <p>Get the renamed attachment and, if enabled, an AI summary that highlights key details, action items and deadlines when they’re stated.</p>
             </div>
           </li>
         </ol>
@@ -99,7 +99,7 @@ export default function Landing({ user }) {
                 <span role="img" aria-label="renamed to">→</span>
                 <code>{renamed}</code>
               </div>
-              <p><strong>Optional summary:</strong> {summary}</p>
+              <p><strong>Optional AI summary:</strong> {summary}</p>
             </article>
           ))}
         </div>
