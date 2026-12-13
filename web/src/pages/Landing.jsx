@@ -2,9 +2,10 @@ import { Link, useLocation } from "react-router-dom";
 import "./landing.css";
 
 const sections = [
-  { id: "overview", label: "Overview", icon: "✉" },
+  { id: "thread", label: "Thread", icon: "✉" },
   { id: "how", label: "How it works", icon: "↪" },
   { id: "examples", label: "Use cases", icon: "▤" },
+  { id: "pricing", label: "Pricing", icon: "$" },
 ];
 
 const inboxExamples = [
@@ -24,37 +25,44 @@ const inboxExamples = [
   },
 ];
 
+function Attachment({ name }) {
+  return (
+    <div className="lp-attachment">
+      <span aria-hidden="true">PDF</span>
+      <strong>{name}</strong>
+    </div>
+  );
+}
+
+function ThreadMessage({ sender, recipient, label, children }) {
+  return (
+    <li className="lp-message">
+      <div className="lp-message-header">
+        <span className="lp-message-avatar" aria-hidden="true">{sender[0]}</span>
+        <div className="lp-message-address">
+          <h2>{sender}</h2>
+          <p>to {recipient}</p>
+        </div>
+        <span className="lp-message-label">{label}</span>
+      </div>
+      <div className="lp-message-content">{children}</div>
+    </li>
+  );
+}
+
 function InvoiceExample() {
   return (
-    <figure className="lp-example">
-      <figcaption>
-        <span><span aria-hidden="true">✉</span> Inbox example</span>
-        <strong>scan from copier</strong>
-      </figcaption>
-      <div className="lp-example-message">
-        <div className="lp-email-meta">
-          <strong>Northline Billing</strong>
-          <span>to you</span>
-        </div>
+    <ol className="lp-thread" aria-label="Three messages in the example thread" role="list">
+      <ThreadMessage sender="Northline Billing" recipient="you" label="Received">
         <p>Hi, see attached. Thanks.</p>
-        <div className="lp-email-attachment">
-          <span aria-hidden="true">PDF</span>
-          <strong>scan_0043.pdf</strong>
-        </div>
-      </div>
-      <div className="lp-example-forward">
-        <span aria-hidden="true">↪</span>
-        <span>You forward the email to <strong>review@emailsnap.app</strong></span>
-      </div>
-      <div className="lp-example-message lp-example-reply">
-        <div className="lp-email-meta">
-          <strong>EmailSnap</strong>
-          <span>replied to you</span>
-        </div>
-        <div className="lp-email-attachment">
-          <span aria-hidden="true">PDF</span>
-          <strong>Northline_INV-1042.pdf</strong>
-        </div>
+        <Attachment name="scan_0043.pdf" />
+      </ThreadMessage>
+      <ThreadMessage sender="You" recipient="review@emailsnap.app" label="Forwarded">
+        <p>Fwd: scan from copier</p>
+        <Attachment name="scan_0043.pdf" />
+      </ThreadMessage>
+      <ThreadMessage sender="EmailSnap" recipient="you" label="Reply">
+        <Attachment name="Northline_INV-1042.pdf" />
         <div className="lp-email-summary">
           <h3>AI summary</h3>
           <p>Northline sent invoice INV-1042 for $480.</p>
@@ -63,14 +71,22 @@ function InvoiceExample() {
             <li><strong>Deadline:</strong> 26 March</li>
           </ul>
         </div>
-      </div>
-    </figure>
+      </ThreadMessage>
+    </ol>
+  );
+}
+
+function StartLink({ user }) {
+  return (
+    <Link className="lp-button" to={user ? "/app" : "/login"}>
+      {user ? "Open dashboard" : "Start free"}
+    </Link>
   );
 }
 
 export default function Landing({ user }) {
   const { hash } = useLocation();
-  const currentSection = sections.find(({ id }) => hash === `#${id}`)?.id ?? "overview";
+  const currentSection = sections.find(({ id }) => hash === `#${id}`)?.id ?? "thread";
 
   return (
     <div className="lp">
@@ -84,20 +100,14 @@ export default function Landing({ user }) {
         </nav>
 
         <div className="lp-reading-pane">
-          <section className="lp-hero" id="overview">
-            <div>
-              <h1>Stop renaming files by hand.</h1>
-              <p className="lp-lead">
-                Forward an email with a readable document. EmailSnap replies with a clearly named file
-                and an optional AI summary.
-              </p>
-              <div className="lp-actions">
-                <Link className="lp-button" to={user ? "/app" : "/login"}>
-                  {user ? "Open dashboard" : "Start free"}
-                </Link>
-                <a className="lp-how-link" href="#how">How it works <span aria-hidden="true">↓</span></a>
+          <section className="lp-thread-section" id="thread" aria-labelledby="thread-title">
+            <div className="lp-thread-header">
+              <div>
+                <p className="lp-thread-caption">Example email thread</p>
+                <h1 id="thread-title">scan from copier</h1>
+                <p className="lp-thread-description">Forward a document. Get back a clear filename and an optional AI summary.</p>
               </div>
-              <p className="lp-fine">10 free emails per month · No credit card</p>
+              <StartLink user={user} />
             </div>
             <InvoiceExample />
           </section>
@@ -127,7 +137,7 @@ export default function Landing({ user }) {
                 </div>
               </li>
             </ol>
-            <p className="lp-fine lp-workflow-note">
+            <p className="lp-workflow-note">
               Verify your sending address once and customize your filename pattern in the dashboard.
               Supported formats are PDF, PNG, JPEG, WebP and TIFF.
             </p>
@@ -148,6 +158,17 @@ export default function Landing({ user }) {
                   <p><strong>Optional AI summary:</strong> {summary}</p>
                 </article>
               ))}
+            </div>
+          </section>
+
+          <section className="lp-pricing" id="pricing" aria-labelledby="pricing-title">
+            <h2 id="pricing-title">Pricing</h2>
+            <div className="lp-pricing-plan">
+              <div>
+                <h3>Free</h3>
+                <p>10 emails per month with custom filenames and optional AI summaries. No credit card required.</p>
+              </div>
+              <StartLink user={user} />
             </div>
           </section>
         </div>
