@@ -181,6 +181,10 @@
   padding-block: 32px 48px;
 }
 
+.lp-workflow-note {
+  margin-top: 20px;
+}
+
 .lp-steps {
   display: grid;
   gap: 22px;

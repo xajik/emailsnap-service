@@ -25,8 +25,8 @@ export default function Landing({ user }) {
         <div>
           <h1>Stop renaming files by hand.</h1>
           <p className="lp-lead">
-            Forward a PDF or photo. EmailSnap reads it and sends it back with a filename
-            based on what’s inside and an optional summary.
+            Forward an email with a readable document. EmailSnap replies with a clearly named file
+            and an optional summary of the key details.
           </p>
           <div className="lp-actions">
             <Link className="lp-button" to={user ? "/app" : "/login"}>
@@ -45,25 +45,29 @@ export default function Landing({ user }) {
           <li>
             <span aria-hidden="true">1</span>
             <div>
-              <h3>Set up your account</h3>
-              <p>Verify your email and choose what goes in the filename, such as vendor and date.</p>
+              <h3>Receive a poorly named attachment</h3>
+              <p>An invoice, receipt or form lands in your inbox with a filename like <strong>scan_0043.pdf</strong>.</p>
             </div>
           </li>
           <li>
             <span aria-hidden="true">2</span>
             <div>
-              <h3>Send a document</h3>
-              <p>From your verified address, email a PDF or photo to <strong>review@emailsnap.app</strong>.</p>
+              <h3>Forward it to EmailSnap</h3>
+              <p>Keep the attachment on the email and forward it from your verified address to <strong>review@emailsnap.app</strong>.</p>
             </div>
           </li>
           <li>
             <span aria-hidden="true">3</span>
             <div>
-              <h3>Save the renamed file</h3>
-              <p>Download the attachment from EmailSnap’s reply. Try it with an invoice, receipt or form.</p>
+              <h3>Get back an organized file</h3>
+              <p>The reply includes a filename built from details such as the vendor and invoice number. Turn on summaries to see key details like the invoice amount in the email.</p>
             </div>
           </li>
         </ol>
+        <p className="lp-fine lp-workflow-note">
+          Verify your sending address once and customize your filename pattern in the dashboard.
+          Supported formats are PDF, PNG, JPEG, WebP and TIFF.
+        </p>
       </section>
     </div>
   );
