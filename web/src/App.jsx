@@ -16,24 +16,37 @@ function useUser() {
 export default function App() {
   const { user, ready } = useUser();
   const loc = useLocation();
+  const isHome = loc.pathname === "/";
   useEffect(() => track("page_view", { page_path: loc.pathname }), [loc.pathname]);
 
   return (
     <>
-      <header className={`bar ${loc.pathname === "/" ? "bar-dark" : ""}`}>
-        <Link to="/" className="brand"><span className="logo" aria-hidden="true">✉</span> EmailSnap</Link>
-        <nav>
-          {user ? (
-            <>
-              <Link to="/app">Dashboard</Link>
-              <button className="link" onClick={() => signOut(auth)}>Sign out</button>
-            </>
-          ) : (
-            <Link to="/login">Log in</Link>
+      <header className={isHome ? "home-bar" : "bar"}>
+        <div className={isHome ? "lp-wrap bar-inner home-bar-inner" : "bar-inner"}>
+          <Link to="/" className="brand"><span className="logo" aria-hidden="true">✉</span> EmailSnap</Link>
+          {isHome && (
+            <nav className="home-sections" aria-label="Homepage sections">
+              <a href="#how">How it works</a>
+              <a href="#use-cases">Use cases</a>
+              <a href="#pricing">Pricing</a>
+            </nav>
           )}
-        </nav>
+          <nav className={isHome ? "home-account" : undefined} aria-label="Account">
+            {user ? (
+              <>
+                <Link to="/app">Dashboard</Link>
+                <button className="link" onClick={() => signOut(auth)}>Sign out</button>
+              </>
+            ) : (
+              <>
+                <Link to="/login">Log in</Link>
+                {isHome && <Link className="lp-button" to="/login">Start free <span aria-hidden="true">↗</span></Link>}
+              </>
+            )}
+          </nav>
+        </div>
       </header>
-      <main className={loc.pathname === "/" ? "wide" : ""}>
+      <main className={isHome ? "wide" : undefined}>
         <Routes>
           <Route path="/" element={<Landing user={user} />} />
           <Route path="/login" element={ready && user ? <Navigate to="/app" replace /> : <Login />} />
@@ -42,9 +55,18 @@ export default function App() {
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>
-      <footer className="foot">
-        <Link to="/privacy">Privacy</Link> · Documents are processed in memory and never stored.
-      </footer>
+      {isHome ? (
+        <footer className="home-footer">
+          <div className="lp-wrap home-footer-inner">
+            <Link to="/" className="brand"><span className="logo" aria-hidden="true">✉</span> EmailSnap</Link>
+            <Link to="/privacy">Privacy policy</Link>
+          </div>
+        </footer>
+      ) : (
+        <footer className="foot">
+          <Link to="/privacy">Privacy</Link> · Documents are processed in memory and never stored.
+        </footer>
+      )}
     </>
   );
 }
