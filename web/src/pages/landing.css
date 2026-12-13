@@ -128,52 +128,116 @@
   background: #f4f7fc;
   border: 1px solid var(--lp-line);
   border-radius: 16px;
+  box-shadow: 0 8px 24px #1522390a;
   margin: 0;
   min-width: 0;
-  padding: clamp(15px, 3vw, 24px);
+  overflow: hidden;
 }
 
 .lp-example figcaption {
   color: var(--lp-muted);
-  font-size: .9rem;
+  font-size: .85rem;
   font-weight: 650;
-  margin-bottom: 13px;
+  padding: 12px clamp(13px, 3vw, 22px);
 }
 
-.lp-example-row {
-  background: white;
-  border: 1px solid var(--lp-line);
-  border-radius: 9px;
-  padding: 13px 15px;
-}
-
-.lp-example-reply {
-  border-color: #b5c9ed;
-  margin-top: 10px;
-}
-
-.lp-example-label {
-  color: var(--lp-muted);
-  font-size: .88rem;
-  font-weight: 650;
-}
-
-.lp-file {
+.lp-example figcaption strong {
+  color: var(--lp-ink);
   display: block;
-  font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+  font-size: 1.16rem;
+  margin-top: 3px;
+}
+
+.lp-example-message {
+  background: #fff;
+  border-top: 1px solid var(--lp-line);
+  padding: 13px clamp(13px, 3vw, 22px);
+}
+
+.lp-email-meta {
+  align-items: baseline;
+  color: var(--lp-muted);
+  display: flex;
+  flex-wrap: wrap;
+  font-size: .88rem;
+  gap: 2px 8px;
+}
+
+.lp-email-meta strong {
+  color: var(--lp-ink);
   font-size: .96rem;
-  margin-top: 2px;
+}
+
+.lp-example-message > p {
+  font-size: .9rem;
+  margin: 6px 0 0;
+}
+
+.lp-email-attachment {
+  align-items: center;
+  background: #f4f7fc;
+  border: 1px solid var(--lp-line);
+  border-radius: 7px;
+  display: inline-flex;
+  gap: 8px;
+  margin-top: 8px;
+  max-width: 100%;
+  padding: 4px 8px;
+}
+
+.lp-email-attachment span {
+  background: #fff;
+  border: 1px solid var(--lp-line);
+  border-radius: 4px;
+  color: var(--lp-muted);
+  font-size: .65rem;
+  font-weight: 750;
+  padding: 1px 4px;
+}
+
+.lp-email-attachment strong {
+  font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+  font-size: .85rem;
   overflow-wrap: anywhere;
 }
 
-.lp-example-reply .lp-file {
+.lp-example-forward {
+  align-items: baseline;
+  border-top: 1px solid var(--lp-line);
+  color: #144095;
+  display: flex;
+  font-size: .88rem;
+  gap: 8px;
+  overflow-wrap: anywhere;
+  padding: 8px clamp(13px, 3vw, 22px);
+}
+
+.lp-example-reply .lp-email-attachment {
+  background: #e9f0ff;
+  border-color: #b5c9ed;
   color: #144095;
 }
 
-.lp-example-reply p {
+.lp-email-summary {
+  border-left: 2px solid #b5c9ed;
   color: var(--lp-muted);
   font-size: .9rem;
-  margin: 8px 0 0;
+  margin-top: 11px;
+  padding-left: 10px;
+}
+
+.lp-example .lp-email-summary h3 {
+  color: var(--lp-ink);
+  font-size: .9rem;
+}
+
+.lp-email-summary p {
+  margin: 4px 0 0;
+}
+
+.lp-email-summary ul {
+  margin: 4px 0 0;
+  padding-left: 19px;
 }
 
 .lp-workflow {

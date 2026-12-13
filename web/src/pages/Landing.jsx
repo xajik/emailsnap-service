@@ -21,15 +21,42 @@ const inboxExamples = [
 function InvoiceExample() {
   return (
     <figure className="lp-example">
-      <figcaption>Example <span>·</span> An invoice</figcaption>
-      <div className="lp-example-row">
-        <div className="lp-example-label">You send</div>
-        <strong className="lp-file">scan_0043.pdf</strong>
+      <figcaption>
+        <span><span aria-hidden="true">✉</span> Inbox example</span>
+        <strong>scan from copier</strong>
+      </figcaption>
+      <div className="lp-example-message">
+        <div className="lp-email-meta">
+          <strong>Northline Billing</strong>
+          <span>to you</span>
+        </div>
+        <p>Hi, see attached. Thanks.</p>
+        <div className="lp-email-attachment">
+          <span aria-hidden="true">PDF</span>
+          <strong>scan_0043.pdf</strong>
+        </div>
       </div>
-      <div className="lp-example-row lp-example-reply">
-        <div className="lp-example-label">You receive</div>
-        <strong className="lp-file">Northline_INV-1042.pdf</strong>
-        <p><strong>Optional AI summary:</strong> Invoice for $480. Action item: pay by 26 March.</p>
+      <div className="lp-example-forward">
+        <span aria-hidden="true">↪</span>
+        <span>You forward the email to <strong>review@emailsnap.app</strong></span>
+      </div>
+      <div className="lp-example-message lp-example-reply">
+        <div className="lp-email-meta">
+          <strong>EmailSnap</strong>
+          <span>replied to you</span>
+        </div>
+        <div className="lp-email-attachment">
+          <span aria-hidden="true">PDF</span>
+          <strong>Northline_INV-1042.pdf</strong>
+        </div>
+        <div className="lp-email-summary">
+          <h3>AI summary</h3>
+          <p>Northline sent invoice INV-1042 for $480.</p>
+          <ul>
+            <li><strong>Action item:</strong> Pay the invoice</li>
+            <li><strong>Deadline:</strong> 26 March</li>
+          </ul>
+        </div>
       </div>
     </figure>
   );
