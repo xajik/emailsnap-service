@@ -20,17 +20,17 @@ const useCases = [
   {
     title: "Finance & bookkeeping",
     description: "Give invoices and receipts consistent names before saving them to client folders.",
-    example: "vendor_invoice-number_date",
+    example: "vendor_reference_dd-mm-yyyy",
   },
   {
     title: "Operations & admin",
     description: "Make purchase orders and delivery notes easier to find by supplier, reference and date.",
-    example: "supplier_reference_date",
+    example: "supplier_order_dd-mm-yyyy",
   },
   {
     title: "Client services",
     description: "Organize incoming forms and agreements by client, document type and date.",
-    example: "client_document-type_date",
+    example: "client_document_dd-mm-yyyy",
   },
 ];
 
@@ -109,7 +109,7 @@ export default function Landing({ user }) {
       </section>
 
       <div className="lp-wrap">
-        <ul className="lp-highlights">
+        <ul className="lp-highlights" role="list">
           <li><strong>Email in, email out</strong><span>Works in the inbox you already use</span></li>
           <li><strong>Your naming rules</strong><span>Choose the fields and date format</span></li>
           <li><strong>In-memory processing</strong><span>EmailSnap keeps no copy of your documents</span></li>
@@ -122,7 +122,7 @@ export default function Landing({ user }) {
             <p className="lp-kicker">How it works</p>
             <h2>From unnamed scan to ready-to-file.</h2>
           </div>
-          <ol className="lp-grid lp-steps">
+          <ol className="lp-grid lp-steps" role="list">
             {steps.map(({ title, description }, index) => (
               <li key={title}>
                 <span className="lp-step-number" aria-hidden="true">{index + 1}</span>
