@@ -24,24 +24,14 @@ export default function App() {
       <header className={isHome ? "home-bar" : "bar"}>
         <div className={isHome ? "lp-wrap bar-inner home-bar-inner" : "bar-inner"}>
           <Link to="/" className="brand"><span className="logo" aria-hidden="true">✉</span> EmailSnap</Link>
-          {isHome && (
-            <nav className="home-sections" aria-label="Homepage sections">
-              <a href="#how">How it works</a>
-              <a href="#use-cases">Use cases</a>
-              <a href="#pricing">Pricing</a>
-            </nav>
-          )}
-          <nav className={isHome ? "home-account" : undefined} aria-label="Account">
+          <nav aria-label="Account">
             {user ? (
               <>
                 <Link to="/app">Dashboard</Link>
                 <button className="link" onClick={() => signOut(auth)}>Sign out</button>
               </>
             ) : (
-              <>
-                <Link to="/login">Log in</Link>
-                {isHome && <Link className="lp-button" to="/login">Start free <span aria-hidden="true">↗</span></Link>}
-              </>
+              <Link to="/login">Log in</Link>
             )}
           </nav>
         </div>
@@ -58,7 +48,7 @@ export default function App() {
       {isHome ? (
         <footer className="home-footer">
           <div className="lp-wrap home-footer-inner">
-            <Link to="/" className="brand"><span className="logo" aria-hidden="true">✉</span> EmailSnap</Link>
+            <p>EmailSnap processes documents in memory and keeps no copy.</p>
             <Link to="/privacy">Privacy policy</Link>
           </div>
         </footer>
