@@ -1,0 +1,50 @@
+# Single environment (production). Mail address: review@emailsnap.app
+name = "emailsnap"
+main = "crates/worker/build/worker/shim.mjs"
+compatibility_date = "2026-12-01"
+workers_dev = false
+preview_urls = false
+routes = [{ pattern = "emailsnap.app", custom_domain = true }]
+
+[build]
+command = "worker-build --release"
+cwd = "crates/worker"
+watch_dir = ["crates/worker/src", "crates/core/src"]
+
+[assets]
+directory = "web/dist"
+binding = "ASSETS"
+# Only /api/* reaches the Worker; everything else is served as static assets.
+run_worker_first = ["/api/*"]
+not_found_handling = "single-page-application"
+
+[ai]
+binding = "AI"
+
+[[send_email]]
+name = "EMAIL"
+
+[[ratelimits]]
+name = "API_LIMITER"
+namespace_id = "1001"
+simple = { limit = 60, period = 60 }
+
+[[d1_databases]]
+binding = "DB"
+database_name = "emailsnap"
+database_id = "eb5bac57-c5b9-4b6d-8b6d-35b096855ff1"
+migrations_dir = "migrations"
+
+[observability]
+enabled = true
+[observability.logs]
+invocation_logs = false
+
+[vars]
+FIREBASE_PROJECT_ID = "emailsnap-21302"
+MAX_EMAIL_BYTES = "15728640"
+MONTHLY_LIMIT = "10"
+MODEL_TEXT = "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
+MODEL_VISION = "@cf/meta/llama-4-scout-17b-16e-instruct"
+INBOX_ADDRESS = "review@emailsnap.app"
+NOREPLY_ADDRESS = "noreply@emailsnap.app"

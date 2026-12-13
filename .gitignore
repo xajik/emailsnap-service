@@ -1,2 +1,8 @@
 .env
+.dev.vars
 **/.DS_Store
+target/
+build/
+node_modules/
+web/dist/
+.wrangler/

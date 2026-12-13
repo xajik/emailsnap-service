@@ -1,0 +1,50 @@
+import { useEffect, useState } from "react";
+import { Link, Navigate, Route, Routes, useLocation } from "react-router-dom";
+import { onAuthStateChanged, signOut } from "firebase/auth";
+import { auth, track } from "./firebase";
+import Landing from "./pages/Landing.jsx";
+import Login from "./pages/Login.jsx";
+import Dashboard from "./pages/Dashboard.jsx";
+import Privacy from "./pages/Privacy.jsx";
+
+function useUser() {
+  const [state, setState] = useState({ user: null, ready: false });
+  useEffect(() => onAuthStateChanged(auth, (user) => setState({ user, ready: true })), []);
+  return state;
+}
+
+export default function App() {
+  const { user, ready } = useUser();
+  const loc = useLocation();
+  useEffect(() => track("page_view", { page_path: loc.pathname }), [loc.pathname]);
+
+  return (
+    <>
+      <header className={`bar ${loc.pathname === "/" ? "bar-dark" : ""}`}>
+        <Link to="/" className="brand"><span className="logo" aria-hidden="true">✉</span> EmailSnap</Link>
+        <nav>
+          {user ? (
+            <>
+              <Link to="/app">Dashboard</Link>
+              <button className="link" onClick={() => signOut(auth)}>Sign out</button>
+            </>
+          ) : (
+            <Link to="/login">Log in</Link>
+          )}
+        </nav>
+      </header>
+      <main className={loc.pathname === "/" ? "wide" : ""}>
+        <Routes>
+          <Route path="/" element={<Landing user={user} />} />
+          <Route path="/login" element={ready && user ? <Navigate to="/app" replace /> : <Login />} />
+          <Route path="/app" element={!ready ? <p className="muted">Loading…</p> : user ? <Dashboard user={user} /> : <Navigate to="/login" replace />} />
+          <Route path="/privacy" element={<Privacy />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </main>
+      <footer className="foot">
+        <Link to="/privacy">Privacy</Link> · Documents are processed in memory and never stored.
+      </footer>
+    </>
+  );
+}
